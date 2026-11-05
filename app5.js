@@ -63,4 +63,39 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
+app.get("/janken2", (req, res) => {
+  const hand = req.query.hand;
+  if (hand === undefined) {
+    return res.redirect("/public/janken2.html");
+  }
+
+  const hands = ["グー", "チョキ", "パー"];
+  if (!hands.includes(hand)) {
+    return res.status(400).send("グー、チョキ、パーから選んでください。");
+  }
+
+  let win = Number(req.query.win);
+  let total = Number(req.query.total);
+  if (!Number.isSafeInteger(win) || !Number.isSafeInteger(total) ||
+      win < 0 || total < 0 || win > total) {
+    return res.status(400).send("対戦数が正しくありません。");
+  }
+
+  const cpu = hands[Math.floor(Math.random() * hands.length)];
+  let judgement;
+  if (hand === cpu) {
+    judgement = "あいこ";
+  } else if ((hand === "グー" && cpu === "チョキ") ||
+             (hand === "チョキ" && cpu === "パー") ||
+             (hand === "パー" && cpu === "グー")) {
+    judgement = "勝ち";
+    win += 1;
+  } else {
+    judgement = "負け";
+  }
+  total += 1;
+
+  res.render("janken2", { your: hand, cpu, judgement, win, total });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

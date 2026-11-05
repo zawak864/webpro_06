@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ラジオボタンのじゃんけん</title>
+</head>
+<body>
+    <h1>じゃんけんの結果</h1>
+    <p>あなたの手は <%= your %> です。</p>
+    <p>コンピュータの手は <%= cpu %> です。</p>
+    <p>判定：<%= judgement %></p>
+    <p>現在 <%= total %> 試合中 <%= win %> 勝です。</p>
+    <hr>
+    <form action="/janken2" method="get">
+        <fieldset>
+            <legend>次は何を出す？</legend>
+            <input type="radio" name="hand" id="rock" value="グー" required>
+            <label for="rock">グー</label>
+            <input type="radio" name="hand" id="scissors" value="チョキ">
+            <label for="scissors">チョキ</label>
+            <input type="radio" name="hand" id="paper" value="パー">
+            <label for="paper">パー</label>
+        </fieldset>
+        <input type="hidden" name="win" value="<%= win %>">
+        <input type="hidden" name="total" value="<%= total %>">
+        <button type="submit">じゃんけん ポン</button>
+    </form>
+    <p><a href="/public/janken2.html">最初からやり直す</a></p>
+</body>
+</html>
