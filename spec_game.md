@@ -93,6 +93,6 @@ stateDiagram-v2
 
 ## 実装と初期データ
 
-[stages.js](stages.js) が画面とAPIのルートを扱い,[games.ejs](views/games.ejs) と [stages.ejs](views/stages.ejs) がHTMLを描画する.ゲームと攻略メモはサーバー内の配列に保存し,再起動で初期状態に戻る.
+[stages.js](stages.js) が画面とAPIのルートを扱う.ゲームの一覧と登録は [games.ejs](views/games.ejs),攻略メモの一覧と各フォームは [stages.ejs](views/stages.ejs),攻略メモの詳細は [stages_detail.ejs](views/stages_detail.ejs) で描画する.ゲームと攻略メモはサーバー内の配列に保存し,再起動で初期状態に戻る.
 
 初期データのステージ名とルール名は任天堂のサイトを参照した.攻略メモは入力例とする. [ナワバリバトル](https://www.nintendo.com/jp/switch/av5ja/battle-nawabari/index.html) · [バンカラマッチ](https://www.nintendo.com/jp/switch/av5ja/battle-bankara/index.html)

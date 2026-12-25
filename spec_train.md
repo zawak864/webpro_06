@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## 実装と初期データ
 
-[app-report.js](app-report.js) が画面とAPIのルートを扱い,[chuo.ejs](views/chuo.ejs) がHTMLを描画する.駅のデータはサーバー内の配列に保存し,再起動で初期状態に戻る.
+[app-report.js](app-report.js) が画面とAPIのルートを扱う.一覧と各フォームは [chuo.ejs](views/chuo.ejs),駅の詳細は [chuo_detail.ejs](views/chuo_detail.ejs) で描画する.駅のデータはサーバー内の配列に保存し,再起動で初期状態に戻る.
 
 駅名と駅番号の出典はJR東日本の資料とする.乗換路線はJR東日本の各駅の駅情報から一部を収録した. [JR東日本「駅ナンバリング」4ページ](https://www.jreast.co.jp/press/2016/20160402.pdf#page=4)

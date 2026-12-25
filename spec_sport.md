@@ -77,4 +77,4 @@ stateDiagram-v2
 
 ## 実装
 
-[matches.js](matches.js) が画面とAPIのルートを扱い,[matches.ejs](views/matches.ejs) がHTMLを描画する.試合データはサーバー内の配列に保存し,再起動で初期状態に戻る.
+[matches.js](matches.js) が画面とAPIのルートを扱う.一覧と各フォームは [matches.ejs](views/matches.ejs),試合の詳細は [matches_detail.ejs](views/matches_detail.ejs) で描画する.試合データはサーバー内の配列に保存し,再起動で初期状態に戻る.
