@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | スポーツの試合管理</title>
+  <link rel="stylesheet" href="/report/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="<%= matchPath %>">スポーツの試合管理</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <h1><%= data.teamA + " 対 " + data.teamB %></h1>
+    </div>
+
+    <dl class="record-info">
+      <dt>試合日</dt><dd><time datetime="<%= data.matchDate %>"><%= data.matchDate %></time></dd>
+      <dt>競技名</dt><dd><%= data.sport %></dd>
+      <dt>会場</dt><dd><%= data.venue || "未定" %></dd>
+      <dt>状態</dt><dd><%= data.status %></dd>
+      <dt>得点</dt>
+      <dd>
+        <% if (data.status === "終了") { %>
+          <%= data.teamA %> <strong><%= data.scoreA %> - <%= data.scoreB %></strong> <%= data.teamB %>
+        <% } else { %>
+          試合後に入力する
+        <% } %>
+      </dd>
+    </dl>
+    <div class="actions">
+      <a class="button primary" href="<%= matchPath %>/<%= data.id %>/edit">編集</a>
+      <a class="button danger-outline" href="<%= matchPath %>/<%= data.id %>/delete">削除</a>
+    </div>
+    <p><a href="<%= matchPath %>">一覧へ戻る</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | スポーツの試合管理</title>
+  <link rel="stylesheet" href="/report/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="<%= matchPath %>">スポーツの試合管理</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <h1><%= title %></h1>
+      <% if (screen === "list") { %>
+        <a class="button primary" href="<%= matchPath %>/new">試合を追加</a>
+      <% } %>
+    </div>
+
+    <% if (screen === "error") { %>
+      <p><%= message %></p>
+      <a href="<%= matchPath %>">一覧へ戻る</a>
+    <% } %>
+
+    <% if (screen === "list") { %>
+      <% if (data.length === 0) { %>
+        <p>試合が登録されていません。「試合を追加」から登録できます。</p>
+      <% } else { %>
+        <table>
+          <thead><tr><th scope="col">試合日</th><th scope="col">対戦カード</th><th scope="col">状態</th></tr></thead>
+          <tbody>
+            <% for (const match of data) { %>
+              <tr>
+                <td><time datetime="<%= match.matchDate %>"><%= match.matchDate %></time></td>
+                <td><a href="<%= matchPath %>/<%= match.id %>"><%= match.teamA %> 対 <%= match.teamB %></a></td>
+                <td><%= match.status %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    <% } %>
+
+    <% if (screen === "delete") { %>
+      <form class="record-form" method="post" action="<%= matchPath %>/<%= data.id %>/delete">
+        <p><strong><%= data.teamA %> 対 <%= data.teamB %></strong>を削除しますか？</p>
+        <div class="actions">
+          <a class="button" href="<%= matchPath %>/<%= data.id %>">取消</a>
+          <button class="button danger" type="submit">削除を確定</button>
+        </div>
+      </form>
+    <% } %>
+
+    <% if (screen === "new" || screen === "edit") { %>
+      <% if (message) { %>
+        <p class="error" role="alert"><%= message %></p>
+      <% } %>
+      <form class="record-form" method="post" action="<%= screen === "new" ? matchPath : matchPath + "/" + data.id + "/update" %>">
+        <div class="field">
+          <label for="sport">競技名 <span class="required">必須</span></label>
+          <input id="sport" name="sport" value="<%= data?.sport ?? '' %>" required>
+        </div>
+        <div class="field">
+          <label for="matchDate">試合日 <span class="required">必須</span></label>
+          <input id="matchDate" name="matchDate" type="date" value="<%= data?.matchDate ?? '' %>" required>
+        </div>
+        <div class="field">
+          <label for="teamA">チームA <span class="required">必須</span></label>
+          <input id="teamA" name="teamA" value="<%= data?.teamA ?? '' %>" required>
+        </div>
+        <div class="field">
+          <label for="teamB">チームB <span class="required">必須</span></label>
+          <input id="teamB" name="teamB" value="<%= data?.teamB ?? '' %>" required>
+        </div>
+        <div class="field">
+          <label for="venue">会場</label>
+          <input id="venue" name="venue" value="<%= data?.venue ?? '' %>">
+        </div>
+        <div class="field">
+          <label for="status">状態</label>
+          <select id="status" name="status">
+            <option value="予定" <%= data?.status !== "終了" ? "selected" : "" %>>予定</option>
+            <option value="終了" <%= data?.status === "終了" ? "selected" : "" %>>終了</option>
+          </select>
+        </div>
+        <fieldset class="score-fields">
+          <legend>試合結果</legend>
+          <p>状態が「終了」の場合は両チームの得点を入力する。</p>
+          <div class="field">
+            <label for="scoreA">チームAの得点</label>
+            <input id="scoreA" name="scoreA" type="number" min="0" step="1" value="<%= data?.scoreA ?? '' %>">
+          </div>
+          <div class="field">
+            <label for="scoreB">チームBの得点</label>
+            <input id="scoreB" name="scoreB" type="number" min="0" step="1" value="<%= data?.scoreB ?? '' %>">
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button class="button primary" type="submit"><%= screen === "new" ? "登録" : "保存" %></button>
+          <a class="button" href="<%= screen === "new" ? matchPath : matchPath + "/" + data.id %>">取消</a>
+        </div>
+      </form>
+    <% } %>
+  </main>
+</body>
+</html>

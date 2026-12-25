@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | ゲームの攻略メモ</title>
+  <link rel="stylesheet" href="/report/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="<%= gamePath %>">ゲームの攻略メモ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <h1><%= title %></h1>
+      <% if (screen === "list") { %>
+        <a class="button primary" href="<%= gamePath %>/new">ゲームを追加</a>
+      <% } %>
+    </div>
+
+    <% if (screen === "list") { %>
+      <table>
+        <thead><tr><th scope="col">ゲーム名</th></tr></thead>
+        <tbody>
+          <% for (const game of games) { %>
+            <tr><td><a href="<%= gamePath %>/<%= game.id %>/stages"><%= game.name %></a></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } else if (screen === "new") { %>
+      <% if (message) { %>
+        <p class="error" role="alert"><%= message %></p>
+      <% } %>
+      <form class="record-form" method="post" action="<%= gamePath %>">
+        <div class="field">
+          <label for="name">ゲーム名 <span class="required">必須</span></label>
+          <input id="name" name="name" value="<%= name %>" maxlength="120" required>
+        </div>
+        <div class="actions">
+          <button class="button primary" type="submit">登録</button>
+          <a class="button" href="<%= gamePath %>">取消</a>
+        </div>
+      </form>
+    <% } else { %>
+      <p><%= message %></p>
+      <a href="<%= gamePath %>">ゲーム一覧へ戻る</a>
+    <% } %>
+  </main>
+</body>
+</html>

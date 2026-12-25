@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= game.name %></title>
+  <link rel="stylesheet" href="/report/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="<%= gamePath %>">ゲームの攻略メモ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="<%= gamePath %>">ゲーム一覧</a> / <strong><%= game.name %></strong></p>
+    <div class="page-heading">
+      <h1><%= title %></h1>
+      <% if (screen === "list") { %>
+        <a class="button primary" href="<%= stagePath %>/new">メモを追加</a>
+      <% } %>
+    </div>
+
+    <% if (screen === "error") { %>
+      <p><%= message %></p>
+      <a href="<%= stagePath %>">一覧へ戻る</a>
+    <% } %>
+
+    <% if (screen === "list") { %>
+      <% if (data.length === 0) { %>
+        <p>攻略メモがありません。「メモを追加」から登録できます。</p>
+      <% } else { %>
+        <table>
+          <thead><tr><th scope="col">ステージ名</th><th scope="col">ルール</th><th scope="col">得意度</th></tr></thead>
+          <tbody>
+            <% for (const stage of data) { %>
+              <tr>
+                <td><a href="<%= stagePath %>/<%= stage.id %>"><%= stage.stageName %></a></td>
+                <td><%= stage.rule || "—" %></td>
+                <td><%= stage.confidence %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    <% } %>
+
+    <% if (screen === "delete") { %>
+      <form class="record-form" method="post" action="<%= stagePath %>/<%= data.id %>/delete">
+        <p><strong><%= data.stageName %><% if (data.rule) { %>（<%= data.rule %>）<% } %>のメモ</strong>を削除しますか？</p>
+        <div class="actions">
+          <a class="button" href="<%= stagePath %>/<%= data.id %>">取消</a>
+          <button class="button danger" type="submit">削除を確定</button>
+        </div>
+      </form>
+    <% } %>
+
+    <% if (screen === "new" || screen === "edit") { %>
+      <% if (message) { %>
+        <p class="error" role="alert"><%= message %></p>
+      <% } %>
+      <form class="record-form" method="post" action="<%= screen === "new" ? stagePath : stagePath + "/" + data.id + "/update" %>">
+        <div class="field">
+          <label for="stageName">ステージ名 <span class="required">必須</span></label>
+          <input id="stageName" name="stageName" value="<%= data?.stageName ?? '' %>" required>
+        </div>
+        <div class="field">
+          <label for="rule">ルール</label>
+          <% if (game.rules) { %>
+            <select id="rule" name="rule">
+              <% for (const rule of game.rules) { %>
+                <option value="<%= rule %>" <%= (data?.rule ?? game.rules[0]) === rule ? "selected" : "" %>><%= rule %></option>
+              <% } %>
+            </select>
+          <% } else { %>
+            <input id="rule" name="rule" value="<%= data?.rule ?? '' %>" aria-describedby="rule-hint">
+            <small id="rule-hint">必要な場合に入力する。</small>
+          <% } %>
+        </div>
+        <div class="field">
+          <label for="confidence">得意度</label>
+          <select id="confidence" name="confidence">
+            <% for (const level of confidenceLevels) { %>
+              <option value="<%= level %>" <%= (data?.confidence ?? "普通") === level ? "selected" : "" %>><%= level %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="strategyMemo">攻略メモ</label>
+          <textarea id="strategyMemo" name="strategyMemo" rows="6" placeholder="うまくいった立ち回りや、次に試したいこと"><%= data?.strategyMemo ?? '' %></textarea>
+        </div>
+        <div class="actions">
+          <button class="button primary" type="submit"><%= screen === "new" ? "登録" : "保存" %></button>
+          <a class="button" href="<%= screen === "new" ? stagePath : stagePath + "/" + data.id %>">取消</a>
+        </div>
+      </form>
+    <% } %>
+  </main>
+</body>
+</html>

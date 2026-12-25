@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 中央線の駅管理</title>
+  <link rel="stylesheet" href="/report/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="<%= stationPath %>">中央線の駅管理</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <h1 id="page-title"><%= data.stationName %></h1>
+    </div>
+
+    <section>
+      <dl class="station-info">
+        <dt>駅コード</dt><dd><%= data.stationCode || "未設定" %></dd>
+        <dt>並び順</dt><dd><%= data.stationOrder %></dd>
+        <dt>乗換路線</dt><dd><%= data.transferLines || "未入力" %></dd>
+        <dt>メモ</dt><dd class="memo"><%= data.note || "未入力" %></dd>
+      </dl>
+      <div class="actions">
+        <a class="button primary" href="<%= stationPath %>/<%= data.id %>/edit">編集</a>
+        <a class="button danger-outline" href="<%= stationPath %>/<%= data.id %>/delete">削除</a>
+      </div>
+    </section>
+    <p><a href="<%= stationPath %>">一覧へ戻る</a></p>
+  </main>
+</body>
+</html>
