@@ -1,6 +1,6 @@
 # ゲームのステージ攻略メモ管理 開発者向け仕様書
 
-ゲームを登録し,ゲームごとにステージの攻略メモを管理する.初期データはスプラトゥーン3の３件の攻略メモとする.
+ゲームを登録し,ゲームごとにステージの攻略メモを管理する.初期データはスプラトゥーン3の12件の攻略メモとする.
 
 画面とフォーム送信の共通ルールは[共通仕様](spec.md)に記載する.
 
@@ -95,4 +95,4 @@ stateDiagram-v2
 
 [stages.js](stages.js) が画面とAPIのルートを扱う.ゲームの一覧と登録は [games.ejs](views/games.ejs),攻略メモの一覧と各フォームは [stages.ejs](views/stages.ejs),攻略メモの詳細は [stages_detail.ejs](views/stages_detail.ejs) で描画する.ゲームと攻略メモはサーバー内の配列に保存し,再起動で初期状態に戻る.
 
-初期データのステージ名とルール名は任天堂のサイトを参照した.攻略メモは入力例とする. [ナワバリバトル](https://www.nintendo.com/jp/switch/av5ja/battle-nawabari/index.html) · [バンカラマッチ](https://www.nintendo.com/jp/switch/av5ja/battle-bankara/index.html)
+初期データのステージ名とルール名は任天堂のサイトを参照した.攻略メモは入力例とする. [ナワバリバトル](https://www.nintendo.com/jp/switch/av5ja/battle-nawabari/index.html) · [バンカラマッチ](https://www.nintendo.com/jp/switch/av5ja/battle-bankara/index.html) · [ガチキング決定戦](https://www.nintendo.com/jp/bankara-king/index.html)

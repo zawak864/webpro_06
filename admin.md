@@ -19,7 +19,7 @@ npm --version
 
 ## インストール
 
-[GitHubリポジトリ](https://github.com/zawak864/webpro_06)からソースコードを取得し,依存関係をインストールする.
+[GitHubリポジトリ](https://github.com/zawak864/webpro_06)からソースコードを取得する.次に,ターミナルで `webpro_06` フォルダに移動し,`npm install` を実行する.これでサーバーを動かすExpressと,画面を作るEJSがインストールされる.
 
 ```bash
 git clone https://github.com/zawak864/webpro_06.git
@@ -48,7 +48,7 @@ node app-report.js
 ## 起動できない場合
 
 - `node` や `npm` が見つからない場合は,Node.jsのインストールとターミナルの設定を確認する.
-- `express` などの依存パッケージが見つからない場合は,`webpro_06` フォルダで `npm install` を実行したか確認する.
+- ExpressやEJSが見つからないというエラーが出た場合は,`webpro_06` フォルダで `npm install` を実行する.
 - `EADDRINUSE` が出た場合は,同じポートで自分のサーバーがすでに動いているか確認し,必要に応じて停止してから起動する.
 
 ## 終了方法
@@ -61,6 +61,6 @@ node app-report.js
 
 ## 動作確認の範囲
 
-リポジトリの package.json を使って別フォルダに依存関係を入れ,サーバーを起動できることを確認した.
+別のフォルダにソースコードを取得し,`npm install` でExpressとEJSを入れてから,サーバーを起動できることを確認した.
 
 ３システムの一覧・詳細の表示と,ブラウザのフォームでの登録・編集・削除を確認した.ゲームはタイトルの登録から攻略メモの操作まで確認した.JSONを返すREST APIの動作も確認した.

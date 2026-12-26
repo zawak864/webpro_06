@@ -1,6 +1,6 @@
 # 中央線の駅管理 開発者向け仕様書
 
-１件のデータは中央線の１駅を表す.一覧では駅コードと駅名を並び順に表示する.詳細では乗換路線と駅のメモも表示する.初期データは東京・神田・御茶ノ水・四ツ谷の４駅とする.
+１件のデータは中央線の１駅を表す.一覧では駅コードと駅名を並び順に表示する.詳細では乗換路線と駅のメモも表示する.初期データは中央線の東京駅から高尾駅までの24駅とする.
 
 画面とフォーム送信の共通ルールは[共通仕様](spec.md)に記載する.
 
@@ -72,6 +72,11 @@ stateDiagram-v2
 
 ## 実装と初期データ
 
-[app-report.js](app-report.js) が画面とAPIのルートを扱う.一覧と各フォームは [chuo.ejs](views/chuo.ejs),駅の詳細は [chuo_detail.ejs](views/chuo_detail.ejs) で描画する.駅のデータはサーバー内の配列に保存し,再起動で初期状態に戻る.
+[chuo-stations.js](chuo-stations.js) が中央線の画面とAPIのルートを扱う.一覧と各フォームは [chuo.ejs](views/chuo.ejs),駅の詳細は [chuo_detail.ejs](views/chuo_detail.ejs) で描画する.駅のデータはサーバー内の配列に保存し,再起動で初期状態に戻る.
 
-駅名と駅番号の出典はJR東日本の資料とする.乗換路線はJR東日本の各駅の駅情報から一部を収録した. [JR東日本「駅ナンバリング」4ページ](https://www.jreast.co.jp/press/2016/20160402.pdf#page=4)
+駅名と駅番号の出典はJR東日本の資料とする.乗換路線は各社の公開情報から一部を収録した.
+
+- JR東日本 [駅ナンバリング（４ページ）](https://www.jreast.co.jp/press/2016/20160402.pdf#page=4)・[東京近郊路線図](https://www.jreast.co.jp/map/pdf/map_tokyo.pdf)
+- 東京メトロ [中野駅](https://www.tokyometro.jp/station/nakano/index.html)・[荻窪駅](https://www.tokyometro.jp/station/ogikubo/index.html)
+- 西武鉄道 [武蔵境駅](https://www.seiburailway.jp/railway/station/musashi-sakai/)・[国分寺駅](https://www.seiburailway.jp/railway/station/kokubunji/)
+- 京王電鉄 [吉祥寺駅](https://www.keio.co.jp/train/station/in17_kichijoji/)・[高尾駅](https://www.keio.co.jp/train/station/ko52_takao/)
