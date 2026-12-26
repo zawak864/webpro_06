@@ -11,6 +11,8 @@ const apiPath = `/api${matchPath}`;
 const matches = [
   { id: 1, sport: "サッカー", matchDate: "2026-12-18", teamA: "チームA", teamB: "チームB", venue: "", scoreA: 2, scoreB: 1, status: "終了" },
   { id: 2, sport: "バスケットボール", matchDate: "2026-12-22", teamA: "チームC", teamB: "チームD", venue: "", scoreA: null, scoreB: null, status: "予定" },
+  { id: 3, sport: "ハンドボール", matchDate: "2026-12-24", teamA: "チームE", teamB: "チームF", venue: "第1体育館", scoreA: 24, scoreB: 22, status: "終了" },
+  { id: 4, sport: "バレーボール", matchDate: "2026-12-29", teamA: "チームG", teamB: "チームH", venue: "第2体育館", scoreA: null, scoreB: null, status: "予定" },
 ];
 let nextId = matches.length + 1;
 

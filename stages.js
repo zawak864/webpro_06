@@ -18,6 +18,15 @@ const sampleGame = {
     { id: 1, stageName: "ゴンズイ地区", rule: "ナワバリバトル", confidence: "普通", strategyMemo: "次は味方と進む方向を確認してから中央に向かう。" },
     { id: 2, stageName: "ユノハナ大渓谷", rule: "ナワバリバトル", confidence: "苦手", strategyMemo: "中央で押されたときに、どこまで下がるかを次の試合で考える。" },
     { id: 3, stageName: "ヤガラ市場", rule: "ナワバリバトル", confidence: "普通", strategyMemo: "終了前にマップを開いて、塗り残しを確認する。" },
+    { id: 4, stageName: "マテガイ放水路", rule: "ガチホコバトル", confidence: "苦手", strategyMemo: "味方の位置を確認し、進む方向を決めてからホコを運ぶ。" },
+    { id: 5, stageName: "ナメロウ金属", rule: "ガチエリア", confidence: "普通", strategyMemo: "エリアの周りを塗り、味方と同じタイミングで入り直す。" },
+    { id: 6, stageName: "チョウザメ造船", rule: "ガチヤグラ", confidence: "得意", strategyMemo: "味方がヤグラに乗ったら、前方の相手を確認して進む場所を作る。" },
+    { id: 7, stageName: "マンタマリア号", rule: "ガチヤグラ", confidence: "普通", strategyMemo: "ヤグラが止まったときは、先に周囲を塗って味方の足場を作る。" },
+    { id: 8, stageName: "スメーシーワールド", rule: "ガチヤグラ", confidence: "苦手", strategyMemo: "人数が減ったら追いかけすぎず、味方が戻ってからヤグラを止めに行く。" },
+    { id: 9, stageName: "海女美術大学", rule: "ガチアサリ", confidence: "得意", strategyMemo: "アサリを集めながら、味方がどちらから攻めるかを確認する。" },
+    { id: 10, stageName: "ナンプラー遺跡", rule: "ガチホコバトル", confidence: "普通", strategyMemo: "ホコを持つ前に進む方向を確認し、味方より先に飛び出さない。" },
+    { id: 11, stageName: "タカアシ経済特区", rule: "ガチエリア", confidence: "苦手", strategyMemo: "エリアを取り返すときは、一人で入らず味方の復帰を待つ。" },
+    { id: 12, stageName: "クサヤ温泉", rule: "ガチエリア", confidence: "普通", strategyMemo: "エリアを取った後は、相手がどこから戻ってくるかを確認する。" },
   ],
 };
 const games = [sampleGame];
